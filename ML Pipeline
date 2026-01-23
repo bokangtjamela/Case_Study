@@ -2,4 +2,29 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-from sklearn.cluster import
+from sklearn.cluster import StandardScaler
+from sklearn.decomposition import PCA
+
+# Load dataset
+df = pd.read_csv ("data/mental_health.csv")
+
+# Clean data
+dp = dp.dropna()
+
+# Scale features
+Scaler = StandardScaler()
+scaled = 
+scaler.fit_transform(df.select_dtypes(include=np.number))
+
+# Apply kMeans
+kmeans = KMeans (n_clusters = 3)
+clusters = kmeans.fit_predict(scaled)
+df['Cluster'] = clusters
+
+# PCA Visualization
+pca = PCA (n_components = 2)
+components = pca.fit_transform(scaled)
+
+plt.scatter(components[:, 0], components[:, 1], c = clusters)
+plt.tittle("Mental Health Clustering")
+plt.show()
